@@ -99,7 +99,8 @@ public class SecurityConfig {
                 "https://*.ngrok-free.app",
                 "https://*.ngrok.dev",
                 "https://*.ngrok.app",
-                "https://*.ngrok.io"
+                "https://*.ngrok.io",
+                "https://crewalocation.vercel.app"
         ));
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(List.of(

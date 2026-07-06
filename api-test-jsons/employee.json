@@ -1,0 +1,32 @@
+{
+  "fullName": "Joao Manuel",
+  "gender": "Male",
+  "birthDay": "1990-05-12",
+  "employeeType": "tech",
+  "hireDate": "2024-01-15",
+  "status": "Active",
+  "daWinci": "DW-001",
+  "alternantEmployeeId": null,
+  "emailAddress": "joao.manuel@example.com",
+  "phoneNumber": "+244923000001",
+  "company": {
+    "id": 1
+  },
+  "nationality": "Angolan",
+  "residence": "Luanda",
+  "address": {
+    "id": 1
+  },
+  "position": {
+    "id": 1
+  },
+  "department": {
+    "id": 1
+  },
+  "travelReservation": {
+    "id": 1
+  },
+  "paidTime": {
+    "id": 1
+  }
+}

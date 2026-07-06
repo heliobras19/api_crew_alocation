@@ -1,0 +1,9 @@
+{
+  "projectName": "Maintenance Campaign",
+  "workOrder": "WO-2026-002",
+  "chargeCodeAfeCostCenter": "AFE-1002",
+  "startDate": "2026-09-01",
+  "endDate": "2026-09-30",
+  "facilityPlatformId": 1,
+  "employeeIds": null
+}

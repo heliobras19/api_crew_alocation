@@ -1,0 +1,1118 @@
+{
+  "info": {
+    "_postman_id": "b4f96076-fc86-4ed6-8d6e-testangola",
+    "name": "TestAngola API",
+    "description": "Collection organizada por controller. Cada pasta representa um controller e contem os metodos CRUD desse controller.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "clientId",
+      "value": "1"
+    },
+    {
+      "key": "clientDepartmentId",
+      "value": "1"
+    },
+    {
+      "key": "facilityPlatformId",
+      "value": "1"
+    },
+    {
+      "key": "companyDetailsId",
+      "value": "1"
+    },
+    {
+      "key": "addressId",
+      "value": "1"
+    },
+    {
+      "key": "positionId",
+      "value": "1"
+    },
+    {
+      "key": "paidTimeId",
+      "value": "1"
+    },
+    {
+      "key": "travelReservationId",
+      "value": "1"
+    },
+    {
+      "key": "workStatusCodeId",
+      "value": "1"
+    },
+    {
+      "key": "employeeId",
+      "value": "1"
+    },
+    {
+      "key": "employeeId2",
+      "value": "2"
+    },
+    {
+      "key": "accommodationId",
+      "value": "1"
+    },
+    {
+      "key": "projectId",
+      "value": "1"
+    },
+    {
+      "key": "shiftCalendarId",
+      "value": "1"
+    },
+    {
+      "key": "jwtToken",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "AuthController",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Admin TestAngola\",\n  \"email\": \"admin@testangola.com\",\n  \"password\": \"123456\",\n  \"role\": \"ADMIN\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set(jwtToken, json.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login User",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@testangola.com\",\n  \"password\": \"123456\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set(jwtToken, json.token);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ClientController",
+      "item": [
+        {
+          "name": "Create Client",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/clients",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clientName\": \"TotalEnergies Angola\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('clientId', json.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get All Clients",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/clients"
+          }
+        },
+        {
+          "name": "Get Client By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/clients/{{clientId}}"
+          }
+        },
+        {
+          "name": "Update Client",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/clients/{{clientId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clientName\": \"TotalEnergies Angola Updated\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Client",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/clients/{{clientId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ClientDepartmentController",
+      "item": [
+        {
+          "name": "Create Client Department",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/client-departments",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"departmentName\": \"Operations\",\n  \"client\": {\n    \"id\": {{clientId}}\n  }\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('clientDepartmentId', json.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get All Client Departments",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/client-departments"
+          }
+        },
+        {
+          "name": "Get Departments By Client ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/client-departments/by-client/{{clientId}}"
+          }
+        },
+        {
+          "name": "Get Client Department By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/client-departments/{{clientDepartmentId}}"
+          }
+        },
+        {
+          "name": "Update Client Department",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/client-departments/{{clientDepartmentId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"departmentName\": \"Operations Updated\",\n  \"client\": { \"id\": {{clientId}} }\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Client Department",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/client-departments/{{clientDepartmentId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "WorkAreaFacilityPlatformController",
+      "item": [
+        {
+          "name": "Create Work Area Facility Platform",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/work-area-facility-platforms",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"facilityPlatformName\": \"Block 17 FPSO\",\n  \"department\": {\n    \"id\": {{clientDepartmentId}}\n  }\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('facilityPlatformId', json.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get All Work Area Facility Platforms",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/work-area-facility-platforms"
+          }
+        },
+        {
+          "name": "Get Work Area Facility Platform By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/work-area-facility-platforms/{{facilityPlatformId}}"
+          }
+        },
+        {
+          "name": "Update Work Area Facility Platform",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/work-area-facility-platforms/{{facilityPlatformId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"facilityPlatformName\": \"Block 17 FPSO Updated\",\n  \"department\": { \"id\": {{clientDepartmentId}} }\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Work Area Facility Platform",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/work-area-facility-platforms/{{facilityPlatformId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "CompanyDetailsController",
+      "item": [
+        {
+          "name": "Create Company Details",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/company-details",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"companyName\": \"Test Angola Services\",\n  \"companyDetails\": \"Empresa prestadora de servicos\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('companyDetailsId', json.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get All Company Details",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/company-details"
+          }
+        },
+        {
+          "name": "Get Company Details By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/company-details/{{companyDetailsId}}"
+          }
+        },
+        {
+          "name": "Update Company Details",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/company-details/{{companyDetailsId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"companyName\": \"Test Angola Services Updated\",\n  \"companyDetails\": \"Empresa prestadora de servicos atualizada\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Company Details",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/company-details/{{companyDetailsId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "AddressController",
+      "item": [
+        {
+          "name": "Create Address",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/addresses",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"address\": \"Rua Principal, 123\",\n  \"province\": \"Luanda\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('addressId', json.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get All Addresses",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/addresses"
+          }
+        },
+        {
+          "name": "Get Address By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/addresses/{{addressId}}"
+          }
+        },
+        {
+          "name": "Update Address",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/addresses/{{addressId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"address\": \"Rua Principal, 456\",\n  \"province\": \"Luanda\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Address",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/addresses/{{addressId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "PositionController",
+      "item": [
+        {
+          "name": "Create Position",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/positions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"positionName\": \"Mechanical Technician\",\n  \"positionType\": \"tech\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('positionId', json.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get All Positions",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/positions"
+          }
+        },
+        {
+          "name": "Get Position By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/positions/{{positionId}}"
+          }
+        },
+        {
+          "name": "Update Position",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/positions/{{positionId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"positionName\": \"Senior Mechanical Technician\",\n  \"positionType\": \"tech\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Position",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/positions/{{positionId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "PaidTimeController",
+      "item": [
+        {
+          "name": "Create Paid Time",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/paid-times",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paidTimes\": \"28/28\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('paidTimeId', json.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get All Paid Times",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/paid-times"
+          }
+        },
+        {
+          "name": "Get Paid Time By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/paid-times/{{paidTimeId}}"
+          }
+        },
+        {
+          "name": "Update Paid Time",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/paid-times/{{paidTimeId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paidTimes\": \"14/14\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Paid Time",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/paid-times/{{paidTimeId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "TravelReservationController",
+      "item": [
+        {
+          "name": "Create Travel Reservation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/travel-reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"routeType\": \"in\",\n  \"date\": \"2026-07-01\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('travelReservationId', json.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get All Travel Reservations",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/travel-reservations"
+          }
+        },
+        {
+          "name": "Get Travel Reservation By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/travel-reservations/{{travelReservationId}}"
+          }
+        },
+        {
+          "name": "Update Travel Reservation",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/travel-reservations/{{travelReservationId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"routeType\": \"out\",\n  \"date\": \"2026-07-28\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Travel Reservation",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/travel-reservations/{{travelReservationId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "WorkStatusCodeController",
+      "item": [
+        {
+          "name": "Create Work Status Code",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/work-status-codes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workStatusName\": \"On Duty\",\n  \"description\": \"Employee is scheduled to work\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('workStatusCodeId', json.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get All Work Status Codes",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/work-status-codes"
+          }
+        },
+        {
+          "name": "Get Work Status Code By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/work-status-codes/{{workStatusCodeId}}"
+          }
+        },
+        {
+          "name": "Update Work Status Code",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/work-status-codes/{{workStatusCodeId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workStatusName\": \"Off Duty\",\n  \"description\": \"Employee is off duty\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Work Status Code",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/work-status-codes/{{workStatusCodeId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "EmployeeController",
+      "item": [
+        {
+          "name": "Create Employee 1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/employees",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Joao Manuel\",\n  \"gender\": \"Male\",\n  \"birthDay\": \"1990-05-12\",\n  \"employeeType\": \"tech\",\n  \"hireDate\": \"2024-01-15\",\n  \"status\": \"Active\",\n  \"daWinci\": \"DW-001\",\n  \"alternantEmployeeId\": null,\n  \"emailAddress\": \"joao.manuel@example.com\",\n  \"phoneNumber\": \"+244923000001\",\n  \"company\": { \"id\": {{companyDetailsId}} },\n  \"nationality\": \"Angolan\",\n  \"residence\": \"Luanda\",\n  \"address\": { \"id\": {{addressId}} },\n  \"position\": { \"id\": {{positionId}} },\n  \"department\": { \"id\": {{clientDepartmentId}} },\n  \"travelReservation\": { \"id\": {{travelReservationId}} },\n  \"paidTime\": { \"id\": {{paidTimeId}} }\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('employeeId', json.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create Employee 2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/employees",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Maria Jose\",\n  \"gender\": \"Female\",\n  \"birthDay\": \"1992-11-03\",\n  \"employeeType\": \"admin\",\n  \"hireDate\": \"2024-03-10\",\n  \"status\": \"Active\",\n  \"daWinci\": \"DW-002\",\n  \"alternantEmployeeId\": null,\n  \"emailAddress\": \"maria.jose@example.com\",\n  \"phoneNumber\": \"+244923000002\",\n  \"company\": { \"id\": {{companyDetailsId}} },\n  \"nationality\": \"Angolan\",\n  \"residence\": \"Luanda\",\n  \"address\": { \"id\": {{addressId}} },\n  \"position\": { \"id\": {{positionId}} },\n  \"department\": { \"id\": {{clientDepartmentId}} },\n  \"travelReservation\": { \"id\": {{travelReservationId}} },\n  \"paidTime\": { \"id\": {{paidTimeId}} }\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('employeeId2', json.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get All Employees",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/employees"
+          }
+        },
+        {
+          "name": "Get Employee By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/employees/{{employeeId}}"
+          }
+        },
+        {
+          "name": "Update Employee 1",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/employees/{{employeeId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Joao Manuel Updated\",\n  \"gender\": \"Male\",\n  \"birthDay\": \"1990-05-12\",\n  \"employeeType\": \"tech\",\n  \"hireDate\": \"2024-01-15\",\n  \"status\": \"Active\",\n  \"daWinci\": \"DW-001\",\n  \"alternantEmployeeId\": null,\n  \"emailAddress\": \"joao.updated@example.com\",\n  \"phoneNumber\": \"+244923000001\",\n  \"company\": { \"id\": {{companyDetailsId}} },\n  \"nationality\": \"Angolan\",\n  \"residence\": \"Luanda\",\n  \"address\": { \"id\": {{addressId}} },\n  \"position\": { \"id\": {{positionId}} },\n  \"department\": { \"id\": {{clientDepartmentId}} },\n  \"travelReservation\": { \"id\": {{travelReservationId}} },\n  \"paidTime\": { \"id\": {{paidTimeId}} }\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Employee 1",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/employees/{{employeeId}}"
+          }
+        },
+        {
+          "name": "Delete Employee 2",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/employees/{{employeeId2}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "AccommodationController",
+      "item": [
+        {
+          "name": "Create Accommodation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/accommodations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accommodationName\": \"Camp Cabinda\",\n  \"employees\": []\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('accommodationId', json.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get All Accommodations",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/accommodations"
+          }
+        },
+        {
+          "name": "Get Accommodation By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/accommodations/{{accommodationId}}"
+          }
+        },
+        {
+          "name": "Update Accommodation",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/accommodations/{{accommodationId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accommodationName\": \"Camp Cabinda Updated\",\n  \"employees\": [\n    { \"id\": {{employeeId}} },\n    { \"id\": {{employeeId2}} }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Accommodation",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/accommodations/{{accommodationId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ProjectController",
+      "item": [
+        {
+          "name": "Create Project With Employee IDs",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/projects",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectName\": \"Shutdown 2026\",\n  \"workOrder\": \"WO-2026-001\",\n  \"chargeCodeAfeCostCenter\": \"AFE-1001\",\n  \"startDate\": \"2026-07-01\",\n  \"endDate\": \"2026-08-15\",\n  \"facilityPlatformId\": {{facilityPlatformId}},\n  \"employeeIds\": [{{employeeId}}]\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('projectId', json.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get All Projects",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/projects"
+          }
+        },
+        {
+          "name": "Get Project By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/projects/{{projectId}}"
+          }
+        },
+        {
+          "name": "Update Project With Employee IDs",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/projects/{{projectId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectName\": \"Shutdown 2026 Updated\",\n  \"workOrder\": \"WO-2026-001\",\n  \"chargeCodeAfeCostCenter\": \"AFE-1001\",\n  \"startDate\": \"2026-07-01\",\n  \"endDate\": \"2026-08-20\",\n  \"facilityPlatformId\": {{facilityPlatformId}},\n  \"employeeIds\": [{{employeeId}}, {{employeeId2}}]\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Project",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/projects/{{projectId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ShiftCalendarController",
+      "item": [
+        {
+          "name": "Create Shift Calendar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/shift-calendars",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startDay\": \"2026-07-01\",\n  \"endDay\": \"2026-07-28\",\n  \"employee\": { \"id\": {{employeeId}} },\n  \"travelReservation\": { \"id\": {{travelReservationId}} },\n  \"workStatus\": { \"id\": {{workStatusCodeId}} }\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('shiftCalendarId', json.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get All Shift Calendars",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/shift-calendars"
+          }
+        },
+        {
+          "name": "Get Shift Calendar By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/shift-calendars/{{shiftCalendarId}}"
+          }
+        },
+        {
+          "name": "Update Shift Calendar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/shift-calendars/{{shiftCalendarId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startDay\": \"2026-07-02\",\n  \"endDay\": \"2026-07-29\",\n  \"employee\": { \"id\": {{employeeId}} },\n  \"travelReservation\": { \"id\": {{travelReservationId}} },\n  \"workStatus\": { \"id\": {{workStatusCodeId}} }\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Shift Calendar",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/shift-calendars/{{shiftCalendarId}}"
+          }
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{jwtToken}}",
+        "type": "string"
+      }
+    ]
+  }
+}

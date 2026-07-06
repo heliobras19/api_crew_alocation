@@ -1,0 +1,13 @@
+{
+  "startDay": "2026-07-01",
+  "endDay": "2026-07-28",
+  "employee": {
+    "id": 1
+  },
+  "travelReservation": {
+    "id": 1
+  },
+  "workStatus": {
+    "id": 1
+  }
+}

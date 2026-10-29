@@ -1,6 +1,9 @@
 package com.testangola.testangola.controller;
 
 import com.testangola.testangola.models.ShiftCalendar;
+import com.testangola.testangola.dto.RotationRequest;
+import com.testangola.testangola.dto.RotationResponse;
+import jakarta.validation.Valid;
 import com.testangola.testangola.service.ShiftCalendarService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -32,6 +35,16 @@ public class ShiftCalendarController {
     @PostMapping
     public ShiftCalendar create(@RequestBody ShiftCalendar shiftCalendar) {
         return shiftCalendarService.save(shiftCalendar);
+    }
+
+    @PostMapping("/rotations/preview")
+    public RotationResponse previewRotation(@Valid @RequestBody RotationRequest request) {
+        return shiftCalendarService.previewRotation(request);
+    }
+
+    @PostMapping("/rotations")
+    public ResponseEntity<RotationResponse> createRotation(@Valid @RequestBody RotationRequest request) {
+        return ResponseEntity.status(201).body(shiftCalendarService.createRotation(request));
     }
 
     @PutMapping("/{id}")

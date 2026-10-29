@@ -11,6 +11,7 @@ import lombok.Setter;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Set;
 
 @Getter
 @Setter
@@ -88,6 +89,10 @@ public class Employee {
     @JoinColumn(name = "id_travel_reservation")
     @JsonIgnoreProperties({"employees", "shiftCalendars"})
     private TravelReservation travelReservation;
+
+    @ManyToMany(mappedBy = "employees")
+    @JsonIgnore
+    private Set<TravelReservation> travelReservations;
 
     @ManyToOne
     @JoinColumn(name = "project_id")

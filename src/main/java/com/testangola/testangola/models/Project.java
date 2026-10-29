@@ -43,4 +43,8 @@ public class Project {
     @OneToMany(mappedBy = "project")
     @JsonIgnore
     private List<Employee> employees;
+
+    @OneToMany(mappedBy = "project")
+    @JsonIgnore
+    private List<TravelReservation> travelReservations;
 }

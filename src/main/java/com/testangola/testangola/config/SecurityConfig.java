@@ -103,7 +103,9 @@ public class SecurityConfig {
                 "https://*.ngrok.app",
                 "https://*.ngrok.io",
                 "https://crewalocation.vercel.app",
-                "https://workforce-planning-platform.vercel.app"
+                "https://workforce-planning-platform.vercel.app",
+                "https://wfpp.app",
+                "https://*.wfpp.app"
         ));
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(List.of(
